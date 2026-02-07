@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Stopwatch & Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="panda-background"></div>
+
+<div class="theme-toggle">
+    <label class="switch">
+        <input type="checkbox" id="themeSwitch">
+        <span class="slider"></span>
+    </label>
+</div>
+
+<div class="container">
+
+    <h1 class="title">Neon Stopwatch & Timer</h1>
+
+    <div class="mode-switch">
+        <button id="stopwatchMode" class="active">Stopwatch</button>
+        <button id="timerMode">Timer</button>
+    </div>
+
+    <div id="display" class="digital">00:00:00</div>
+
+    <div class="clock">
+        <div class="hand hour" id="hour-hand"></div>
+        <div class="hand minute" id="minute-hand"></div>
+        <div class="hand second" id="second-hand"></div>
+        <div class="speed-lines"></div>
+        <div class="ghost-trails"></div>
+        <div class="aura"></div>
+        <div class="sparks"></div>
+        <div class="lap-explosion"></div>
+        <div class="particles"></div>
+        <div class="warp"></div>
+    </div>
+
+    <div id="timerInput" class="timer-input">
+        <input type="number" id="hourInput" placeholder="HH" min="0">
+        <input type="number" id="minuteInput" placeholder="MM" min="0" max="59">
+        <input type="number" id="secondInput" placeholder="SS" min="0" max="59">
+    </div>
+
+    <div class="buttons">
+        <button onclick="startStop()">Start</button>
+        <button onclick="pauseStop()">Pause</button>
+        <button onclick="resetStop()">Reset</button>
+        <button onclick="lapTime()">Lap</button>
+    </div>
+
+    <div class="extra-controls">
+        <label><input type="checkbox" id="autoLapCheck"> Auto Lap every 10 sec</label>
+        <label><input type="checkbox" id="splitModeCheck"> Split Time Mode</label>
+    </div>
+
+    <h2>Laps</h2>
+    <ul id="laps"></ul>
+
+    <button id="exportCSV" class="export-btn">Export CSV</button>
+
+</div>
+
+<audio id="tickSound" loop preload="auto">
+    <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    Your browser does not support the audio element.
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
